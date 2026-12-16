@@ -46,9 +46,13 @@
     return;
 }
             let total = Number(food) + Number(travel);
+            if (!Number.isFinite(total)) {
+                alert("Please enter valid amounts");
+                return;
+            }
 
             document.getElementById("result").innerText =
-                "Total: ₹" + total;
+                "Total: ₹" + total.toLocaleString("en-IN", { maximumFractionDigits: 2 });
         }
     </script>
 
