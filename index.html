@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Expense Calculator</title>
     <style>
         body {
@@ -29,12 +30,12 @@
 
     <h1>Expense Calculator</h1>
 
-    <input type="number" id="food" placeholder="Food expense">
-    <input type="number" id="travel" placeholder="Travel expense">
+    <input type="number" id="food" aria-label="Food expense in rupees" min="0" step="0.01" placeholder="Food expense">
+    <input type="number" id="travel" aria-label="Travel expense in rupees" min="0" step="0.01" placeholder="Travel expense">
 
     <button onclick="calculate()">Calculate</button>
 
-    <h2 id="result">Total: ₹0</h2>
+    <h2 id="result" role="status">Total: ₹0</h2>
 
     <script>
         function calculate() {
