@@ -66,3 +66,19 @@ def test_single_amount_and_stale_totals(page):
     page.click("[type=reset]")
     assert not page.input_value("#travel")
     assert not page.input_value("#food")
+
+
+def test_budget_comparison_uses_paise_and_zero_is_a_real_limit(page):
+    page.fill("#food", "0.1")
+    page.fill("#travel", "0.2")
+    for budget, suffix in [
+        ("0.30", "On budget"),
+        ("0", "Over budget: ₹0.3"),
+        ("30.35", "Remaining: ₹30.05"),
+    ]:
+        page.fill("#budget", budget)
+        page.press("#budget", "Enter")
+        assert page.inner_text("#result") == "Total: ₹0.3 · " + suffix
+    page.click("[type=reset]")
+    assert page.input_value("#budget") == ""
+    assert page.inner_text("#result") == "Total: ₹0"

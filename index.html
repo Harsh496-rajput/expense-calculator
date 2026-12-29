@@ -62,6 +62,9 @@
         <label for="travel">Travel expense (₹)</label>
         <input type="number" inputmode="decimal" id="travel" min="0" step="0.01" placeholder="Travel expense">
 
+        <label for="budget">Budget (₹, optional)</label>
+        <input type="number" inputmode="decimal" id="budget" min="0" step="0.01" placeholder="Enter a spending limit">
+
         <div class="actions">
             <button type="submit">Calculate</button>
             <button type="reset">Reset</button>
@@ -89,8 +92,21 @@
                 return;
             }
 
-            result.innerText =
-                "Total: ₹" + total.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+            const budget = document.getElementById("budget").value;
+            const money = value => "₹" + value.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+            let message = "Total: " + money(total);
+            if (budget !== "") {
+                const available = Math.round(Number(budget) * 100);
+                const spent = Math.round(total * 100);
+                if (!Number.isSafeInteger(available) || !Number.isSafeInteger(spent)) {
+                    result.innerText = "Amounts are too large for an accurate budget comparison.";
+                    return;
+                }
+                const difference = available - spent;
+                message += difference === 0 ? " · On budget"
+                    : (difference > 0 ? " · Remaining: " : " · Over budget: ") + money(Math.abs(difference) / 100);
+            }
+            result.innerText = message;
         });
 
         form.addEventListener("input", function () {
