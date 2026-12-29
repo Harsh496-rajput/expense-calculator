@@ -82,3 +82,29 @@ def test_budget_comparison_uses_paise_and_zero_is_a_real_limit(page):
     page.click("[type=reset]")
     assert page.input_value("#budget") == ""
     assert page.inner_text("#result") == "Total: ₹0"
+
+
+def test_bill_split_assigns_remainders_and_preserves_budget(page):
+    page.fill("#food", "99.8")
+    page.fill("#travel", "0.2")
+    page.fill("#budget", "110")
+    for count, split in [("3", "1 × ₹33.34 + 2 × ₹33.33"), ("4", "4 × ₹25")]:
+        page.fill("#people", count)
+        page.press("#people", "Enter")
+        assert (
+            page.inner_text("#result")
+            == "Total: ₹100 · Remaining: ₹10 · Split: " + split
+        )
+    page.fill("#food", "0.01")
+    page.fill("#travel", "")
+    page.fill("#budget", "")
+    page.click("[type=submit]")
+    assert page.inner_text("#result") == "Total: ₹0.01 · Split: 1 × ₹0.01 + 3 × ₹0"
+    for count in ["0", "1.5", "-1"]:
+        page.fill("#people", count)
+        page.click("[type=submit]")
+        assert page.locator("#people:invalid").count() == 1
+        assert "Split" not in page.inner_text("#result")
+    page.click("[type=reset]")
+    assert page.input_value("#people") == ""
+    assert page.inner_text("#result") == "Total: ₹0"
