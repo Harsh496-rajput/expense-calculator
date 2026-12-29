@@ -63,6 +63,10 @@
                 "Total: ₹" + total.toLocaleString("en-IN", { maximumFractionDigits: 2 });
         });
 
+        form.addEventListener("input", function () {
+            result.innerText = "Calculate to update total";
+        });
+
         form.addEventListener("reset", function () {
             result.innerText = "Total: ₹0";
         });
